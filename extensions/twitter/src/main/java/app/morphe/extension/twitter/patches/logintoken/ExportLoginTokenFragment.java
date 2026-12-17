@@ -6,23 +6,14 @@
 
 package app.morphe.extension.twitter.patches.logintoken;
 
-import static app.morphe.extension.shared.StringRef.str;
-
 import android.accounts.Account;
 import android.accounts.AccountManager;
-import android.app.Activity;
 import android.app.Fragment;
-import android.content.ClipData;
-import android.content.ClipDescription;
-import android.content.ClipboardManager;
-import android.content.Context;
-import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
-import android.os.PersistableBundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.Spinner;
@@ -30,18 +21,16 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
-import app.morphe.extension.shared.Utils;
 
-import java.io.OutputStream;
-
+/**
+ * BOS security: token export is removed. The OAuth token/secret must never be
+ * written to the clipboard or a plaintext file. Import remains available via
+ * the login screen. This screen only lists accounts, behind FLAG_SECURE.
+ */
 @SuppressWarnings("deprecation")
 public class ExportLoginTokenFragment extends Fragment {
-
-    private static final int CREATE_FILE_REQUEST_CODE = 31;
-    private Account accountToSaveToFile;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -52,90 +41,44 @@ public class ExportLoginTokenFragment extends Fragment {
     @Override
     public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        if (getActivity() != null) {
+            getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        }
 
         Spinner spinner = view.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "spinner"));
         AccountManager accountManager = AccountManager.get(getContext());
         Account[] accounts = accountManager.getAccountsByType("com.twitter.android.auth.login");
-        AccountArrayAdapter arrayAdapter = new AccountArrayAdapter(getContext(), android.R.layout.simple_spinner_dropdown_item, accounts);
-        spinner.setAdapter(arrayAdapter);
+        spinner.setAdapter(new AccountArrayAdapter(getContext(),
+                android.R.layout.simple_spinner_dropdown_item, accounts));
 
-        Button copyToClipboardButton = view.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "copy_button"));
-        copyToClipboardButton.setOnClickListener(v -> {
-            try {
-                Account account = (Account) spinner.getSelectedItem();
-                String jsonString = ImportExportLoginTokenPatch.createAccountJsonText(account);
-                copySensitiveTextToClipboard(jsonString);
-                Utils.showToastShort(str("copied_to_clipboard"));
-            } catch (Exception e) {
-                Utils.showToastLong(str("piko_pref_export_failed", str("accounts_title")));
-                Logger.printInfo(() -> "Failed to export account to clipboard", e);
+        // Export buttons stay hidden and disabled: no clipboard/file export.
+        for (String id : new String[]{"copy_button", "save_to_file_button"}) {
+            Button button = view.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, id));
+            if (button != null) {
+                button.setVisibility(View.GONE);
+                button.setEnabled(false);
+                button.setOnClickListener(null);
             }
-        });
-
-        Button saveToFileButton = view.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "save_to_file_button"));
-        saveToFileButton.setOnClickListener(v -> {
-            Account account = (Account) spinner.getSelectedItem();
-            if (account == null) return;
-            accountToSaveToFile = account;
-
-            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            intent.setType("application/json");
-            intent.putExtra(Intent.EXTRA_TITLE, "piko_account_" + account.name);
-            startActivityForResult(intent, CREATE_FILE_REQUEST_CODE);
-        });
+        }
 
         if (accounts.length == 0) {
-            // Hide export buttons and show the info message
             spinner.setVisibility(View.GONE);
-            copyToClipboardButton.setVisibility(View.GONE);
-            saveToFileButton.setVisibility(View.GONE);
             view.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "no_accounts_message"))
                     .setVisibility(View.VISIBLE);
         }
     }
 
     @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        /*
-         * Save to a file
-         */
-        if (requestCode == CREATE_FILE_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            if (data == null || data.getData() == null) {
-                Utils.showToastLong(str("piko_pref_export_no_uri"));
-                return;
-            }
-            try (OutputStream outputStream = getContext().getContentResolver().openOutputStream(data.getData())) {
-                byte[] jsonStringByteArray = ImportExportLoginTokenPatch.createAccountJsonText(accountToSaveToFile).getBytes();
-                outputStream.write(jsonStringByteArray);
-                Utils.showToastShort(str("piko_pref_export_success"));
-            } catch (Exception e) {
-                Utils.showToastLong(str("piko_pref_export_failed", str("accounts_title")));
-                Logger.printInfo(() -> "Failed to export account to a file", e);
-            }
+    public void onDestroyView() {
+        if (getActivity() != null) {
+            getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
         }
-        accountToSaveToFile = null;
+        super.onDestroyView();
     }
 
-    /** Copies text flagged as sensitive, which hides it from the clipboard preview on Android 13+. */
-    private void copySensitiveTextToClipboard(String text) {
-        ClipboardManager clipboard =
-                (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
-        ClipData clip = ClipData.newPlainText("piko_account_token", text);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            PersistableBundle extras = new PersistableBundle();
-            extras.putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true);
-            clip.getDescription().setExtras(extras);
-        }
-        clipboard.setPrimaryClip(clip);
-    }
-
-    /**
-     * To show account names in spinner
-     */
     private static class AccountArrayAdapter extends ArrayAdapter<Account> {
-        public AccountArrayAdapter(@NonNull Context context, int resource, @NonNull Account[] accounts) {
+        public AccountArrayAdapter(@NonNull android.content.Context context, int resource,
+                                   @NonNull Account[] accounts) {
             super(context, resource, accounts);
         }
 
@@ -143,16 +86,14 @@ public class ExportLoginTokenFragment extends Fragment {
         @Override
         public View getView(int position, View convertView, @NonNull ViewGroup parent) {
             TextView view = (TextView) super.getView(position, convertView, parent);
-            Account account = getItem(position);
-            view.setText(account.name);
+            view.setText(getItem(position).name);
             return view;
         }
 
         @Override
         public View getDropDownView(int position, View convertView, @NonNull ViewGroup parent) {
             TextView view = (TextView) super.getDropDownView(position, convertView, parent);
-            Account account = getItem(position);
-            view.setText(account.name);
+            view.setText(getItem(position).name);
             return view;
         }
     }
