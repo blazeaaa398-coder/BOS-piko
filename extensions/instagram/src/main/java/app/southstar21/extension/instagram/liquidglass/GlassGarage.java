@@ -2749,14 +2749,13 @@ final class GlassGarage {
         card.addView(box, below(14));
 
         // With Community themes: for everyone, after a look. Not saved first: sending is enough.
-        boolean community = app.southstar21.extension.instagram.community.CommunityPatch.isIncluded();
+        boolean community = false; // BOS port: Community not included
         if (community) {
             LinearLayout everyone = sheetAction("Share to Community", "send", true);
             everyone.setOnClickListener(v -> {
                 closeSheet();
                 // Once this sheet has gone down.
-                handler.postDelayed(() -> app.southstar21.extension.instagram.community.Community
-                        .shareBuild(activity, name, code), 280);
+                // BOS port: Community share not included.
             });
             LinearLayout.LayoutParams everyoneLp = below(14);
             everyoneLp.height = dp(52);

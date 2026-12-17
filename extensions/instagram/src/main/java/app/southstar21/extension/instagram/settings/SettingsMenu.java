@@ -1175,19 +1175,6 @@ public final class SettingsMenu {
             list.addView(search, searchLp);
         }
 
-        // Community first, above the patches.
-        list.addView(homeHeading("Community"));
-        LinearLayout community = homeCard();
-        community.addView(homeRow(PatchIcons.tile(Icons.Glyph.COMMUNITY, PURPLE, density, 34), true, "Community",
-                true, app.southstar21.extension.instagram.community.CommunityPatch.isIncluded()
-                        ? "Glass themes from other people" : "Glass themes from other people. Needs its patch.",
-                null, p.text, true, this::openCommunity));
-        community.addView(homeDivider(true));
-        community.addView(homeRow(PatchIcons.tile(Icons.Glyph.BUG, BUG_RED, density, 34), true, "Report a bug",
-                true, app.southstar21.extension.instagram.community.Community.canReport()
-                        ? "No account needed. You can follow it here once it's on GitHub."
-                        : "Opens an issue form on GitHub", null, p.text, true, this::openBugReports));
-        list.addView(community);
 
         List<PatchSettings> patches = Settings.includedPatches();
         if (patches.isEmpty()) {
@@ -1449,84 +1436,18 @@ public final class SettingsMenu {
                         dialog != null ? dialog.getWindow() : activity.getWindow(), this::closeThen)));
     }
 
-    /** Community themes' pages, made the first time Community is opened. */
-    private app.southstar21.extension.instagram.community.Pages communityPages;
-
+    // BOS port: Community (network) code was not ported; these stay inert.
     private void openCommunity() {
-        if (!app.southstar21.extension.instagram.community.CommunityPatch.isIncluded()) {
-            push(this::buildCommunityPage, true);
-            return;
-        }
-        communityPages().open();
     }
 
-    /** Report a bug: Community's bug pages, or GitHub's own form without the Community patch. */
     private void openBugReports() {
-        if (!app.southstar21.extension.instagram.community.Community.canReport()) {
-            app.southstar21.extension.instagram.community.Community.openNewIssue(activity);
-            return;
-        }
-        communityPages().openBugs();
     }
 
-    /** A new bug report about {@code patch}, from the foot of its page. */
     private void reportBug(PatchSettings patch) {
-        if (!app.southstar21.extension.instagram.community.Community.canReport()) {
-            app.southstar21.extension.instagram.community.Community.openNewIssue(activity);
-            return;
-        }
-        communityPages().reportBug(patch.title);
     }
 
-    private app.southstar21.extension.instagram.community.Pages communityPages() {
-        if (communityPages == null) {
-            communityPages = app.southstar21.extension.instagram.community.Community.pages(activity,
-                    new app.southstar21.extension.instagram.community.Host() {
-                        @Override
-                        public void push(PageBuilder page) {
-                            SettingsMenu.this.push((LatePage) page::build, true);
-                        }
-
-                        @Override
-                        public void back() {
-                            pop();
-                        }
-
-                        @Override
-                        public void refresh() {
-                            refreshTop();
-                        }
-
-                        @Override
-                        public View frame(String backLabel, String title, LinearLayout content) {
-                            return page(backLabel, title, content, null);
-                        }
-
-                        @Override
-                        public LinearLayout list() {
-                            return pageList();
-                        }
-                    });
-        }
-        return communityPages;
-    }
-
-    /** Builds the page on top again in place, scrolled where it was. */
-    private void refreshTop() {
-        if (animating || stack.isEmpty() || pages.getChildCount() == 0) return;
-        View old = pages.getChildAt(pages.getChildCount() - 1);
-        View fresh = stack.peek().build();
-        int index = pages.indexOfChild(old);
-        pages.removeView(old);
-        pages.addView(fresh, index);
-        restoreScroll(old, fresh);
-    }
-
-    /** Without the Community patch: what it is, and how to get it. */
     private View buildCommunityPage() {
-        return app.southstar21.extension.instagram.community.Community.unavailablePage(activity, () -> {
-            if (!pop()) close();
-        });
+        return new View(activity);
     }
 
     /** Every version's changes for Instagram, newest first, one card each. */
@@ -1795,29 +1716,17 @@ public final class SettingsMenu {
         try {
             list.addView(sectionHeader("Something wrong?"));
             LinearLayout card = cardView();
-            boolean inApp = app.southstar21.extension.instagram.community.Community.canReport();
+            boolean inApp = false; // BOS port: Community not included
             card.addView(footerRow("bug", "Report a bug with " + patch.title, inApp
                     ? "Opens a report with this patch and its settings filled in."
                     : "Opens an issue form on GitHub.", null, () -> reportBug(patch)));
             card.addView(dividerView(true));
             TextView[] count = new TextView[1];
             View known = footerRow("list", "Known issues", "Open on GitHub for " + patch.title
-                    + ". Yours may be there already.", count, () -> app.southstar21.extension.instagram.community
-                    .Community.openKnownIssues(activity, patch.title));
+                    + ". Yours may be there already.", count, () -> {
+            });
             card.addView(known);
             list.addView(card);
-            app.southstar21.extension.instagram.community.Community.knownIssues(patch.title, (open, error) -> {
-                if (open == null || !known.isAttachedToWindow() && known.getParent() == null) return;
-                View sub = known.findViewWithTag("row_sub");
-                if (sub instanceof TextView) {
-                    ((TextView) sub).setText((open == 1 ? "1 open" : open + " open") + " on GitHub for "
-                            + patch.title + ". Yours may be there already.");
-                }
-                if (count[0] != null && open > 0) {
-                    count[0].setText(open + " open");
-                    count[0].setVisibility(View.VISIBLE);
-                }
-            });
         } catch (Throwable t) {
             android.util.Log.e("southstar21", "Something wrong? failed", t);
         }
