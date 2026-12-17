@@ -235,7 +235,7 @@ val newXTranslatorPatch =
             "translators (Google, FxTwitter, OpenAI-compatible, DeepL, LibreTranslate).",
         default = false, // BOS privacy: opt-in only
     ) {
-        unsupportedOnMount()
+        unsupportedOnMount(default = false)
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch, newXTimelineModelResolutionPatch, newXPostModelResolutionPatch)
