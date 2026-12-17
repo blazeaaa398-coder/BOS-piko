@@ -18,7 +18,7 @@ public final class GlassNavigationBar {
     /** Expanded bar height (stock: 62dp). */
     private static final float HEIGHT_DP = 50.0f;
     /** Extra distance between the bar and the bottom edge of the screen. */
-    private static final float BOTTOM_OFFSET_DP = 8.0f;
+    private static final float BOTTOM_OFFSET_DP = 14.0f;
     /** Multiplier for the stock glass tint alphas. */
     private static final float TINT_ALPHA_SCALE = 0.5f;
 
