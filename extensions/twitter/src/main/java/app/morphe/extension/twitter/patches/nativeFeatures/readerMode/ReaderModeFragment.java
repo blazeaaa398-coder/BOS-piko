@@ -14,7 +14,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.webkit.JavascriptInterface;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
@@ -36,20 +36,7 @@ public class ReaderModeFragment extends Fragment {
 
     private String tweetId;
 
-     // JavaScript interface class
-    public static class WebAppInterface {
-        final Context mContext;
-
-        WebAppInterface(Context context) {
-            mContext = context;
-        }
-
-        @JavascriptInterface
-        public void copyText(String text) {
-            Utils.setClipboard(text);
-            Utils.showToastShort(str("link_copied_to_clipboard"));
-        }
-    }
+    // BOS security: no JavaScript-to-Java bridge; copy uses the web clipboard API.
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -74,11 +61,30 @@ public class ReaderModeFragment extends Fragment {
 
         webView = rootView.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "webview"));
         webView.getSettings().setJavaScriptEnabled(true);
-         webView.addJavascriptInterface(new WebAppInterface(getContext()), "Android");
+        webView.getSettings().setAllowFileAccess(false);
+        webView.getSettings().setAllowContentAccess(false);
+        webView.getSettings().setAllowFileAccessFromFileURLs(false);
+        webView.getSettings().setAllowUniversalAccessFromFileURLs(false);
+        webView.getSettings().setDomStorageEnabled(false);
         webView.getSettings().setLoadWithOverviewMode(true);
         webView.getSettings().setUseWideViewPort(true);
 
         webView.setWebViewClient(new WebViewClient() {
+            // BOS security: block navigation except https links to x.com/twitter.com.
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String url = request.getUrl().toString();
+                return !(url.startsWith("https://x.com/") || url.startsWith("https://twitter.com/")
+                        || url.startsWith("https://www.x.com/") || url.startsWith("https://www.twitter.com/"));
+            }
+
+            @Override
+            @SuppressWarnings("deprecation")
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return !(url.startsWith("https://x.com/") || url.startsWith("https://twitter.com/")
+                        || url.startsWith("https://www.x.com/") || url.startsWith("https://www.twitter.com/"));
+            }
+
             // @Override
             // public void onPageStarted(WebView view, String url, Bitmap favicon) {
             //     progressBar.setVisibility(View.VISIBLE);
