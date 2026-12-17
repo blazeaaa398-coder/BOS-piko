@@ -245,7 +245,7 @@ val newXGlassNavigationBarPatch =
         name = "NewX: Glass navigation bar",
         description = "Adds an option to use the translucent, blurred glass bottom navigation bar.",
     ) {
-        unsupportedOnMount(default = false)
+        unsupportedOnMount() // default must match patch default = true
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch)
