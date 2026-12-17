@@ -233,6 +233,7 @@ val newXTranslatorPatch =
         name = "NewX: Translator",
         description = "Adds a Translate post-menu option and optional inline translation with free or custom " +
             "translators (Google, FxTwitter, OpenAI-compatible, DeepL, LibreTranslate).",
+        default = false, // BOS privacy: opt-in only
     ) {
         unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
@@ -246,7 +247,7 @@ val newXTranslatorPatch =
                         id = "newx.translation.menu_option",
                         strings = settingStrings("piko_newx_translation_menu_option"),
                         order = 100,
-                        defaultValue = true,
+                        defaultValue = false,
                     )
                     toggle(
                         id = "newx.translation.force_button",

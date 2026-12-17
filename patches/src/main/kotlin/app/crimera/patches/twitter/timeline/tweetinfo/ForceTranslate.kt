@@ -16,6 +16,7 @@ val forceTranslate =
     patch(
         name = "Force enable translate",
         description = "Get translate option for all posts",
+        default = false, // BOS privacy: opt-in only
     ) {
         compatibleWith(COMPATIBILITY_X)
         category("Old patches")

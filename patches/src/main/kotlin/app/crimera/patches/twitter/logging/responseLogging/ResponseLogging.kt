@@ -27,6 +27,7 @@ val responseLoggingPatch =
     patch(
         name = "Log server response",
         description = "Log json responses received from server",
+        default = false, // BOS privacy: opt-in only
     ) {
         compatibleWith(COMPATIBILITY_X)
         category("Old patches")

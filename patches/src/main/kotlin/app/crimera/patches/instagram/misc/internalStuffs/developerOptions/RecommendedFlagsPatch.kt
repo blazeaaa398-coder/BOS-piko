@@ -27,7 +27,7 @@ val recommendedFlagsPatch =
     patch(
         name = "Recommended flags",
         description = "Developer flags suggested by the community",
-        default = true,
+        default = false,
     ) {
         compatibleWith(COMPATIBILITY_INSTAGRAM)
         dependsOn(settingsPatch, hookFlagsPatch)

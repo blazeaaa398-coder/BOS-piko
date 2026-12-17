@@ -52,6 +52,7 @@ val newXCrashLogsPatch =
     patch(
         name = "NewX: Crash logs",
         description = "Saves crash logs and shows a notification with share and copy actions.",
+        default = false, // BOS privacy: opt-in only
     ) {
         unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)

@@ -1,7 +1,7 @@
 {
   "created_at": "2026-12-17T20:05:00",
-  "description": "BOS fork of Piko 3.12.0 + Instagram Liquid Glass (southstar21) + X Glass navigation bar (RLX/Piko upstream, GPL-3.0). See BOS-SECURITY.md.",
-  "download_url": "https://github.com/blazeaaa398-coder/BOS-piko/releases/download/v3.12.2/patches-3.12.2.mpp",
+  "description": "BOS fork v3.12.3: privacy defaults - translator, Grok flag, IG developer/metaconfig/recommended flags, crash logs, external downloader, log/debug patches off by default. Liquid Glass and token export remain off.",
+  "download_url": "https://github.com/blazeaaa398-coder/BOS-piko/releases/download/v3.12.3/patches-3.12.3.mpp",
   "signature_download_url": "",
-  "version": "3.12.2"
+  "version": "3.12.3"
 }

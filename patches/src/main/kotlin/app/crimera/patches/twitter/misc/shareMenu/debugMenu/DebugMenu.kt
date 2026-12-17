@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.patch
 val debugMenu =
     patch(
         name = "Enable debug menu for posts",
+        default = false, // BOS privacy: opt-in only
     ) {
         compatibleWith(COMPATIBILITY_X)
         category("Old patches")

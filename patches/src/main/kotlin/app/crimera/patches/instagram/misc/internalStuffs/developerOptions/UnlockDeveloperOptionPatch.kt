@@ -24,7 +24,7 @@ val unlockDeveloperOptionPatch =
     patch(
         name = "Unlock developer options",
         description = "Unlocks developer option by long pressing home icon",
-        default = true,
+        default = false,
     ) {
         compatibleWith(COMPATIBILITY_INSTAGRAM)
         dependsOn(settingsPatch, hookFlagsPatch, checkMappingsPatch)

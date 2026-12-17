@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.12.0",
+  "version": "3.12.3",
   "patches": [
     {
       "name": "Add ability to copy media link",
@@ -1768,7 +1768,7 @@
     {
       "name": "Enable debug menu for posts",
       "description": null,
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -1849,7 +1849,7 @@
     {
       "name": "External downloader",
       "description": "Adds support to share post links directly to external downloader",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -1963,7 +1963,7 @@
     {
       "name": "Force enable translate",
       "description": "Get translate option for all posts",
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -2937,7 +2937,7 @@
     {
       "name": "Import/Export login token",
       "description": "Adds an feature to export and import the token of accounts. This is useful when logging in on your second device or when re-installing piko.",
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -3078,7 +3078,7 @@
     {
       "name": "Log server response",
       "description": "Log json responses received from server",
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -3360,7 +3360,7 @@
     {
       "name": "Native translator",
       "description": "Requires X 11.0.0-release.0 or higher.",
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -3550,7 +3550,7 @@
     {
       "name": "NewX: Crash logs",
       "description": "Saves crash logs and shows a notification with share and copy actions.",
-      "default": true,
+      "default": false,
       "category": "NewX patches",
       "compatiblePackages": [
         {
@@ -5806,7 +5806,7 @@
     {
       "name": "NewX: Translator",
       "description": "Adds a Translate post-menu option and optional inline translation with free or custom translators (Google, FxTwitter, OpenAI-compatible, DeepL, LibreTranslate).",
-      "default": true,
+      "default": false,
       "category": "NewX patches",
       "compatiblePackages": [
         {
@@ -6062,7 +6062,7 @@
     {
       "name": "Recommended flags",
       "description": "Developer flags suggested by the community",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -6664,7 +6664,7 @@
     {
       "name": "Support external downloader",
       "description": null,
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -6690,7 +6690,7 @@
     },
     {
       "name": "Theme",
-      "description": "Adds Material You and AMOLED controls to Piko settings on Android 12 and later. On Android 8–11, it applies a fixed Material You-style theme or an optional AMOLED theme.",
+      "description": "Adds Material You and AMOLED controls to Piko settings on Android 12 and later. On Android 8\u201311, it applies a fixed Material You-style theme or an optional AMOLED theme.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -6718,8 +6718,8 @@
       "options": [
         {
           "key": "amoled",
-          "title": "Pure-black AMOLED theme for Android 8–11",
-          "description": "Use a fixed pure-black AMOLED theme instead of the fixed Material You-style theme on Android 8–11. On Android 12 and later, use the AMOLED control in Piko settings.",
+          "title": "Pure-black AMOLED theme for Android 8\u201311",
+          "description": "Use a fixed pure-black AMOLED theme instead of the fixed Material You-style theme on Android 8\u201311. On Android 12 and later, use the AMOLED control in Piko settings.",
           "required": false,
           "type": "boolean (Kotlin reflection is not available)",
           "default": false,
@@ -6730,7 +6730,7 @@
     {
       "name": "Unlock developer options",
       "description": "Unlocks developer option by long pressing home icon",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.patch
 val externalDownloaderPatch =
     patch(
         name = "Support external downloader",
+        default = false, // BOS privacy: opt-in only
     ) {
         compatibleWith(COMPATIBILITY_X)
         category("Old patches")

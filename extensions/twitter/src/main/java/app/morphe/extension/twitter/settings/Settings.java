@@ -20,7 +20,7 @@ public class Settings {
     public static final StringSetting VID_SUBFOLDER = new StringSetting("vid_subfolder", "Twitter");
     public static final StringSetting VID_MEDIA_HANDLE = new StringSetting("vid_media_handle", "download_media");
     public static final StringSetting CUSTOM_SHARING_DOMAIN = new StringSetting("misc_custom_sharing_domain", "x.com");
-    public static final BooleanSetting EXTERNAL_DOWNLOADER = new BooleanSetting("external_downloader", true);
+    public static final BooleanSetting EXTERNAL_DOWNLOADER = new BooleanSetting("external_downloader", false); // BOS privacy
     public static final StringSetting EXTERNAL_DOWNLOADER_PACKAGE_NAME = new StringSetting("external_downloader_package_name", "");
 
     public static final BooleanSetting MISC_BLOCK_UPDATE_SCREEN = new BooleanSetting("misc_block_update_screen", true);
@@ -61,7 +61,7 @@ public class Settings {
     public static final BooleanSetting VID_INLINE_DOWNLOAD_BUTTON = new BooleanSetting("vid_inline_download_button", true);
     public static final BooleanSetting BROWSE_OBJECT = new BooleanSetting("browse_object", true);
     public static final StringSetting VID_NATIVE_DOWNLOADER_FILENAME = new StringSetting("vid_native_downloader_filename", "0");
-    public static final BooleanSetting NATIVE_TRANSLATOR = new BooleanSetting("native_translator", true);
+    public static final BooleanSetting NATIVE_TRANSLATOR = new BooleanSetting("native_translator", false); // BOS privacy: opt-in, Google provider by default
     public static final StringSetting NATIVE_TRANSLATOR_PROVIDERS = new StringSetting("native_translator_providers", "0");
     public static final StringSetting NATIVE_TRANSLATOR_LANG = new StringSetting("native_translator_language", "en");
     public static final BooleanSetting NATIVE_READER_MODE = new BooleanSetting("native_reader_mode", false); // BOS security: opt-in only (twitter-thread.com)
