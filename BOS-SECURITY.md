@@ -56,3 +56,14 @@ before installing.
 - Patch and toggle default ON. Do not combine with "Disable blur effects".
   Not device tested; hooks target X glass classes (com.x.ui.common.glass),
   mentioned X 12.50 helper variant in code.
+
+## BOS 3.12.6: Bring back twitter fail-open on newer X
+
+- X 12.48.1 no longer ships `res/layout/ocf_twitter_logo.xml`; the legacy
+  "Bring back twitter" patch (old-patches target 12.19.1) opened it
+  unconditionally and aborted the whole patching run with
+  FileNotFoundException. All cosmetic steps (logo/toolbar tint, launcher
+  background color, splash background, Japanese string replacements) now
+  check `resourceFile(...).exists()` / nullable element lookup and skip
+  whatever is absent. No network/trackers/data collection added; local
+  resource edits only.
