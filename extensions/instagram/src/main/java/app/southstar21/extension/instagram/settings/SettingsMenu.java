@@ -1436,6 +1436,18 @@ public final class SettingsMenu {
                         dialog != null ? dialog.getWindow() : activity.getWindow(), this::closeThen)));
     }
 
+
+    /** Builds the page on top again in place, scrolled where it was. */
+    private void refreshTop() {
+        if (animating || stack.isEmpty() || pages.getChildCount() == 0) return;
+        View old = pages.getChildAt(pages.getChildCount() - 1);
+        View fresh = stack.peek().build();
+        int index = pages.indexOfChild(old);
+        pages.removeView(old);
+        pages.addView(fresh, index);
+        restoreScroll(old, fresh);
+    }
+
     // BOS port: Community (network) code was not ported; these stay inert.
     private void openCommunity() {
     }
