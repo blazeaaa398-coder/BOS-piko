@@ -21,6 +21,8 @@ public class TweetInfoAPI {
     private static final Object lock = new Object();
 
     private static JSONObject fetchStatusById(String id) {
+        // BOS security: opt-in feature (source label off by default); numeric IDs only.
+        if (id == null || !id.matches("\\d+")) return new JSONObject();
         HttpURLConnection connection = null;
         BufferedReader reader = null;
 
