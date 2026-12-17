@@ -241,7 +241,7 @@ private fun ClassDef.isGlassStylesHolder(): Boolean =
 @Suppress("unused")
 val newXGlassNavigationBarPatch =
     patch(
-        default = false, // BOS privacy: Liquid Glass off by default
+        default = true, // BOS: floating Liquid Glass pill on by default (local UI only, no network)
         name = "NewX: Glass navigation bar",
         description = "Adds an option to use the translucent, blurred glass bottom navigation bar.",
     ) {
