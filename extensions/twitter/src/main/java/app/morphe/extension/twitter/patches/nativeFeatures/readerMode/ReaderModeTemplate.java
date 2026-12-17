@@ -476,7 +476,7 @@ public class ReaderModeTemplate {
     String script =  "<script type=\"text/javascript\">" +
           "function copyText() {" +
           "   var textToCopy = 'https://x.com/r/status/"+tweetId+"';" +
-          "   Android.copyText(textToCopy);" +  // Call Android interface method
+          "   if(navigator.clipboard){navigator.clipboard.writeText(textToCopy);}" +
           "}" +
           "</script>"+
           "   </body>\n" +
