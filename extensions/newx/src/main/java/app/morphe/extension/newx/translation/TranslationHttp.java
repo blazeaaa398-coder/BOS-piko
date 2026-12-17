@@ -82,7 +82,15 @@ final class TranslationHttp {
             Map<String, String> headers,
             int readTimeoutMillis
     ) throws IOException {
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+        URL parsed = new URL(url);
+        // BOS security: never send text/API keys over cleartext http,
+        // except to a loopback endpoint the user runs themselves.
+        String host = parsed.getHost();
+        boolean loopback = "localhost".equals(host) || "127.0.0.1".equals(host) || "::1".equals(host);
+        if (!"https".equals(parsed.getProtocol()) && !("http".equals(parsed.getProtocol()) && loopback)) {
+            throw new IOException("Translation provider URL must use https");
+        }
+        HttpURLConnection connection = (HttpURLConnection) parsed.openConnection();
         connection.setRequestMethod(method);
         connection.setConnectTimeout(CONNECT_TIMEOUT_MILLIS);
         connection.setReadTimeout(readTimeoutMillis);
