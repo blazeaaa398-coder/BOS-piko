@@ -251,11 +251,11 @@ val newXGlassNavigationBarPatch =
         dependsOn(newXExtensionPatch)
 
         newXToggle(
-            id = "newx.navigation.glass_navigation_bar",
+            id = "newx.navigation.glass_navigation_bar_v2", // BOS: new key so a stored false from the privacy-defaults pass cannot keep the bar flat
             category = Categories.NAVIGATION,
             strings = settingStrings("piko_newx_glass_navigation_bar"),
             order = 120,
-            defaultValue = false,
+            defaultValue = true, // BOS: pill on by default, local UI only
             rebootApp = true,
         )
 
