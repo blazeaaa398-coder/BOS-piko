@@ -71,8 +71,9 @@ val importExportLoginTokenPatch =
     patch(
         name = "Import/Export login token",
         description =
-            "Adds an feature to export and import the token of accounts. " +
-                "This is useful when logging in on your second device or when re-installing piko.",
+            "BOS security: import only, token export is disabled. " +
+                "Off by default; enable only if you need to import a token.",
+        default = false,
     ) {
         compatibleWith(COMPATIBILITY_X)
         category("Old patches")
