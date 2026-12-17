@@ -8,7 +8,7 @@ import app.morphe.patcher.patch.patch
 val exportAllActivitiesPatch =
     patch(
         name = "Export all activities",
-        description = "Makes all app activities exportable.",
+        description = "Makes all app activities exportable. BOS security: never enable.",
         default = false,
     ) {
         compatibleWith(COMPATIBILITY_X)
