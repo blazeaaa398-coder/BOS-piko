@@ -13,7 +13,6 @@ import android.content.Context;
 import app.morphe.extension.crimera.PikoUtils;
 import app.morphe.extension.twitter.patches.nativeFeatures.translator.providers.Translate;
 import app.morphe.extension.twitter.patches.nativeFeatures.translator.providers.GTranslate;
-import app.morphe.extension.twitter.patches.nativeFeatures.translator.providers.GTranslateV2;
 import app.morphe.extension.twitter.patches.nativeFeatures.translator.providers.FxTwitterTranslate;
 import app.morphe.extension.twitter.Pref;
 
@@ -45,7 +44,9 @@ public class NativeTranslator {
             Translate translator;
             switch (providerCode){
                 case 1: {
-                    translator = new GTranslateV2();
+                    // BOS security: GTranslateV2 (ftapi.pythonanywhere.com) removed;
+                    // legacy selection falls back to direct Google.
+                    translator = new GTranslate();
                     break;
                 }
                 case 2: {
