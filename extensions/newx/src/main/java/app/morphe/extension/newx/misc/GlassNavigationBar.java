@@ -12,7 +12,7 @@ import app.morphe.extension.newx.settings.NewXLogger;
  */
 @SuppressWarnings("unused")
 public final class GlassNavigationBar {
-    private static final String ENABLED_SETTING = "newx.navigation.glass_navigation_bar";
+    private static final String ENABLED_SETTING = "newx.navigation.glass_navigation_bar_v2";
     private static final String KEEP_EXPANDED_SETTING = "newx.navigation.glass_navigation_bar_keep_expanded";
 
     /** Expanded bar height (stock: 62dp). */
