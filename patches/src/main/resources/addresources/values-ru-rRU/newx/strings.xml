@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>    <string name="piko_newx_glass_navigation_bar_title">Стеклянная панель навигации</string>
+    <string name="piko_newx_glass_navigation_bar_summary">Плавающая полупрозрачная стеклянная нижняя панель, как на iPhone</string>
+    <string name="piko_newx_glass_navigation_bar_keep_expanded_title">Не сворачивать стеклянную панель</string>
+    <string name="piko_newx_glass_navigation_bar_keep_expanded_summary">Не даёт панели сворачиваться при прокрутке</string>
+</resources>
