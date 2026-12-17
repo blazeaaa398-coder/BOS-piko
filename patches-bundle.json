@@ -1,7 +1,7 @@
 {
   "created_at": "2026-12-17T20:05:00",
-  "description": "BOS fork v3.12.3: privacy defaults - translator, Grok flag, IG developer/metaconfig/recommended flags, crash logs, external downloader, log/debug patches off by default. Liquid Glass and token export remain off.",
-  "download_url": "https://github.com/blazeaaa398-coder/BOS-piko/releases/download/v3.12.3/patches-3.12.3.mpp",
+  "description": "BOS fork v3.12.4: privacy defaults (v3.12.3) plus NewX Glass navigation bar off by default, matching Liquid Glass off.",
+  "download_url": "https://github.com/blazeaaa398-coder/BOS-piko/releases/download/v3.12.4/patches-3.12.4.mpp",
   "signature_download_url": "",
-  "version": "3.12.3"
+  "version": "3.12.4"
 }

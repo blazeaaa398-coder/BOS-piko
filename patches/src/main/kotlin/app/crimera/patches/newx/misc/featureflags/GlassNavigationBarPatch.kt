@@ -241,11 +241,11 @@ private fun ClassDef.isGlassStylesHolder(): Boolean =
 @Suppress("unused")
 val newXGlassNavigationBarPatch =
     patch(
-        default = true, // RLX: selected by default (Piko: false)
+        default = false, // BOS privacy: Liquid Glass off by default
         name = "NewX: Glass navigation bar",
         description = "Adds an option to use the translucent, blurred glass bottom navigation bar.",
     ) {
-        unsupportedOnMount() // RLX: default (Piko: default = false)
+        unsupportedOnMount(default = false)
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch)
@@ -255,7 +255,7 @@ val newXGlassNavigationBarPatch =
             category = Categories.NAVIGATION,
             strings = settingStrings("piko_newx_glass_navigation_bar"),
             order = 120,
-            defaultValue = true,
+            defaultValue = false,
             rebootApp = true,
         )
 
