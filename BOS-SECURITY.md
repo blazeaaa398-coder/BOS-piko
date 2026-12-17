@@ -39,3 +39,20 @@ before installing.
   Verified upstream on Instagram 457.0.0.55.73; Piko compatibility target here
   is 456.0.0.53.78. Hooks use unobfuscated lifecycle names, but device testing
   is still required. Live blur costs battery/smoothness.
+
+## BOS 3.12.2: X Glass navigation bar (RLX audit)
+
+- Ported only `NewX: Glass navigation bar` from RAMiK4/rlx-patches (GPL-3.0;
+  the patch itself is Piko upstream code, RLX only flips defaults to ON).
+  It enables X's own built-in glass bottom bar behind the
+  `android_x_lite_glass_bottom_nav_enabled` feature switch: floating
+  translucent blurred pill, compact height, raised bottom offset, lighter
+  tint, keep-expanded toggle. Settings in BOS patches menu, Navigation.
+- Audit of included code (patch 317 lines + extension 61 lines): no network,
+  no trackers/analytics, no device/advertising IDs, no clipboard, no
+  Runtime.exec/loadLibrary/DexClassLoader. Extension only reads two boolean
+  settings. Nothing else from RLX was taken (no Yandex translate, downloaders,
+  branding).
+- Patch and toggle default ON. Do not combine with "Disable blur effects".
+  Not device tested; hooks target X glass classes (com.x.ui.common.glass),
+  mentioned X 12.50 helper variant in code.
