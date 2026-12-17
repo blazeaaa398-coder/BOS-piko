@@ -17,3 +17,8 @@
 -dontwarn javax.annotation.**
 -dontwarn kotlin.annotations.jvm.**
 -dontwarn org.checkerframework.**
+
+# BOS: Liquid Glass extension entry points are called from patched code by name.
+-keep class app.southstar21.** {
+  *;
+}

@@ -22,3 +22,20 @@ Applied from the Piko audit in the BOS fork. Host apps X/Instagram still track o
 
 Not build/device tested yet: build the .mpp and test patching X/Instagram
 before installing.
+
+## BOS 3.12.1: Instagram Liquid Glass (southstar21 port)
+
+- Ported only `Liquid Glass navigation bar` from southstar21dev/southstar21-patches
+  (GPL-3.0; Kyant0/AndroidLiquidGlass parts Apache-2.0, license in LICENSES/).
+- Included extension code: liquidglass + its settings UI + compat clash check.
+  NOT included: community (network), mascot, conscious gate, ads, nav buttons,
+  profile picture, reels patches from that repo.
+- Audit of included code: no network calls, no trackers/analytics, no device or
+  advertising IDs, no Runtime.exec/loadLibrary/DexClassLoader. Clipboard is used
+  only in GlassGarage copy/paste of a "build code" on explicit user action.
+  Reflection: ActivityThread.currentApplication, View scroll offset, fragment
+  getArguments, HushGram clash detection (Class.forName on HushGram classes only).
+- Patch is default OFF in Morphe; enable "Liquid Glass navigation bar" manually.
+  Verified upstream on Instagram 457.0.0.55.73; Piko compatibility target here
+  is 456.0.0.53.78. Hooks use unobfuscated lifecycle names, but device testing
+  is still required. Live blur costs battery/smoothness.
