@@ -67,3 +67,12 @@ before installing.
   check `resourceFile(...).exists()` / nullable element lookup and skip
   whatever is absent. No network/trackers/data collection added; local
   resource edits only.
+
+## BOS 3.12.7: X glass pill actually on
+- Root cause of flat stock bar on X 12.48.1: privacy-defaults pass had set
+  the in-app Glass navigation bar toggle defaultValue=false while the patch
+  itself was default-on, so the feature switch stayed off.
+- Toggle default restored true and setting key renamed to
+  newx.navigation.glass_navigation_bar_v2 so a stored false from earlier
+  builds cannot keep the bar flat after re-patching. Local UI only, no
+  network/trackers/data collection added.
