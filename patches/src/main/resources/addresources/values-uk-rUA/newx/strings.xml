@@ -496,4 +496,8 @@
     <string name="piko_newx_translation_inline_summary">Вбудована кнопка перекладу X використовує вибраний вами перекладач замість Grok. FxTwitter у цьому разі використовує Google як резервний варіант.</string>
     <string name="piko_newx_translation_translator_title">Перекладач</string>
     <string name="piko_newx_translation_translator_summary">Виберіть безкоштовний або власний перекладач і цільову мову</string>
+    <string name="piko_newx_glass_navigation_bar_title">Скляна панель навігації</string>
+    <string name="piko_newx_glass_navigation_bar_summary">Плаваюча напівпрозора скляна нижня панель, як на iPhone</string>
+    <string name="piko_newx_glass_navigation_bar_keep_expanded_title">Не згортати скляну панель</string>
+    <string name="piko_newx_glass_navigation_bar_keep_expanded_summary">Не дає панелі згортатися під час прокручування</string>
 </resources>
