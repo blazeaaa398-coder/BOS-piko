@@ -165,8 +165,9 @@ public final class TranslatorConfig {
         String cleanModel = clean(model);
         String cleanKey = clean(apiKey);
         if (cleanName.isEmpty()) throw new IllegalArgumentException("Enter a name");
-        if (type != CustomType.DEEPL && !cleanUrl.startsWith("http://") && !cleanUrl.startsWith("https://")) {
-            throw new IllegalArgumentException("Enter a valid URL");
+        if (type != CustomType.DEEPL && !isAllowedProviderUrl(cleanUrl)) {
+            // BOS security: https only, except loopback (localhost/127.0.0.1).
+            throw new IllegalArgumentException("Enter an https URL (http allowed only for localhost)");
         }
         if (type == CustomType.OPENAI && cleanModel.isEmpty()) throw new IllegalArgumentException("Enter a model");
         if ((type == CustomType.OPENAI || type == CustomType.DEEPL) && cleanKey.isEmpty()) {
@@ -257,6 +258,12 @@ public final class TranslatorConfig {
         if (languageCode.isEmpty() || "und".equals(languageCode)) return null;
         String languageTag = locale.toLanguageTag();
         return "und".equals(languageTag) ? null : languageTag;
+    }
+
+    static boolean isAllowedProviderUrl(String url) {
+        if (url.startsWith("https://")) return true;
+        return url.startsWith("http://localhost") || url.startsWith("http://127.0.0.1")
+                || url.startsWith("http://[::1]");
     }
 
     private Map<String, String> readKeys() {
