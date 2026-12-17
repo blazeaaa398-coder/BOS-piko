@@ -27,7 +27,8 @@ private object MainActivityFingerprint : Fingerprint(
 val changelogsPatch =
     patch(
         name = "Show changelogs",
-        description = "Shows changelogs when new a patch is installed.",
+        description = "Shows changelogs when new a patch is installed. BOS security: off by default (fetches raw.githubusercontent.com).",
+        default = false,
     ) {
         compatibleWith(COMPATIBILITY_X)
         category("Old patches")
