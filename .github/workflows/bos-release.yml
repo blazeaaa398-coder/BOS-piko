@@ -11,6 +11,19 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+      # BOS: fork GITHUB_TOKEN cannot read crimera GitHub Packages.
+      # Build the two pinned upstream dependencies from source instead;
+      # settings.gradle.kts substitutes them for the published artifacts.
+      - uses: actions/checkout@v4
+        with:
+          repository: crimera/morphe-bytecode
+          ref: v0.1.5
+          path: morphe-bytecode-lib
+      - uses: actions/checkout@v4
+        with:
+          repository: crimera/piko-patches-library
+          ref: v0.11.0-dev.2
+          path: piko-patches-library-lib
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
