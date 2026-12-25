@@ -82,7 +82,7 @@ public final class TranslatorConfig {
     private final StringSetting targetLanguage = new StringSetting(TARGET_LANGUAGE_KEY, "");
     private final StringSetting customProvidersSetting = new StringSetting(CUSTOM_PROVIDERS_KEY, "");
     private final StringSetting customProviderKeysSetting =
-            new StringSetting(CUSTOM_PROVIDER_KEYS_KEY, "", false, false);
+            new StringSetting(CUSTOM_PROVIDER_KEYS_KEY, "");
     private final TranslationProvider google = new GoogleProvider();
     private final TranslationProvider fxTwitter = new FxTwitterProvider();
 

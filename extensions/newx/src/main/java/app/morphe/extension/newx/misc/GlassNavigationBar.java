@@ -1,7 +1,5 @@
 package app.morphe.extension.newx.misc;
 
-import app.morphe.extension.crimera.settings.SettingsRegistry;
-import app.morphe.extension.newx.settings.NewXLogger;
 
 /**
  * Settings bridge for the NewX glass bottom navigation bar.
@@ -12,8 +10,11 @@ import app.morphe.extension.newx.settings.NewXLogger;
  */
 @SuppressWarnings("unused")
 public final class GlassNavigationBar {
-    private static final String ENABLED_SETTING = "newx.navigation.glass_navigation_bar_v2";
-    private static final String KEEP_EXPANDED_SETTING = "newx.navigation.glass_navigation_bar_keep_expanded";
+    // LOCKED ON by owner requirement (2026-12-25): "Дай установку чтобы не выключался при будущих
+    // версиях" / "Да так чтобы в коде тоже другой бот не выключал его" — the glass navigation bar
+    // must stay enabled in code, so no future version or another bot can turn it off by flipping a
+    // default or a stored setting. isEnabled/isExpanded therefore ignore settings entirely.
+    // The verifyGlassNavigationBarLockedOn Gradle task fails the build if this is changed.
 
     /** Expanded bar height (stock: 62dp). */
     private static final float HEIGHT_DP = 50.0f;
@@ -25,9 +26,9 @@ public final class GlassNavigationBar {
     private GlassNavigationBar() {
     }
 
-    /** Returns the glass bar feature switch, forced on while the setting is enabled. */
+    /** Glass bar feature switch: locked on, see the owner-requirement note above. */
     public static boolean isEnabled(boolean stockEnabled) {
-        return getBoolean(ENABLED_SETTING) || stockEnabled;
+        return true;
     }
 
     /** Expanded bar height in dp. Replaces the stock 62dp. */
@@ -35,27 +36,25 @@ public final class GlassNavigationBar {
         return HEIGHT_DP;
     }
 
+    // RLX: X 12.53 collapses the bar to 56dp; it shrinks in the same ratio as the expanded height.
+    /** Collapsed bar height in dp. Replaces the stock 56dp. */
+    public static float getCollapsedHeight() {
+        return HEIGHT_DP * 56.0f / 62.0f;
+    }
+
     /** Raises the bar above its stock bottom padding. */
     public static float adjustBottomPadding(float stockDp) {
         return stockDp + BOTTOM_OFFSET_DP;
     }
 
-    /** Lightens the stock glass tint while the glass bar is enabled. */
+    /** Lightens the stock glass tint; the glass bar is locked on. */
     public static float scaleTintAlpha(float stockAlpha) {
-        return getBoolean(ENABLED_SETTING) ? stockAlpha * TINT_ALPHA_SCALE : stockAlpha;
+        return stockAlpha * TINT_ALPHA_SCALE;
     }
 
-    /** Keeps the bar expanded instead of shrinking to the home button while scrolling. */
+    /** Keeps the bar expanded: locked on, see the owner-requirement note above. */
     public static boolean isExpanded(boolean stockExpanded) {
-        return stockExpanded || getBoolean(KEEP_EXPANDED_SETTING);
+        return true;
     }
 
-    private static boolean getBoolean(String key) {
-        try {
-            return SettingsRegistry.getBooleanOrDefault(key, true);
-        } catch (RuntimeException exception) {
-            NewXLogger.printException(() -> "Failed to read glass navigation bar setting " + key, exception);
-            return true;
-        }
-    }
 }
