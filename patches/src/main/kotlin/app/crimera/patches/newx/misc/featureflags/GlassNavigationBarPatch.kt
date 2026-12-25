@@ -253,7 +253,7 @@ val newXGlassNavigationBarPatch =
         newXToggle(
             id = "newx.navigation.glass_navigation_bar_v2", // BOS: new key so a stored false from the privacy-defaults pass cannot keep the bar flat
             category = Categories.NAVIGATION,
-            strings = settingStrings("piko_newx_glass_navigation_bar"),
+            strings = settingStrings("piko_newx_glass_navigation_bar_title", summary = "piko_newx_glass_navigation_bar_summary"),
             order = 120,
             defaultValue = true, // BOS: pill on by default, local UI only
             rebootApp = true,
@@ -262,7 +262,7 @@ val newXGlassNavigationBarPatch =
         newXToggle(
             id = "newx.navigation.glass_navigation_bar_keep_expanded",
             category = Categories.NAVIGATION,
-            strings = settingStrings("piko_newx_glass_navigation_bar_keep_expanded"),
+            strings = settingStrings("piko_newx_glass_navigation_bar_keep_expanded_title", summary = "piko_newx_glass_navigation_bar_keep_expanded_summary"),
             order = 130,
             defaultValue = true,
             rebootApp = true,
