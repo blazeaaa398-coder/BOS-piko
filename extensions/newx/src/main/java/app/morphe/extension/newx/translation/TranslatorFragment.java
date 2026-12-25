@@ -63,10 +63,6 @@ public final class TranslatorFragment extends CustomScreenFragment {
         providerRows.setOrientation(LinearLayout.VERTICAL);
         content.addView(providerRows, new LinearLayout.LayoutParams(-1, -2));
 
-        ButtonView addButton = SettingsUi.dialogButton(context, "Add custom translator");
-        addButton.setOnClickListener(ignored -> showProviderTray(null));
-        content.addView(addButton, new LinearLayout.LayoutParams(-1, Theme.dpToPx(context, 48f)));
-
         content.addView(SettingsUi.divider(context));
         content.addView(sectionHeader(context, "Translate to"), new LinearLayout.LayoutParams(-1, -2));
         content.addView(languageRow(context), new LinearLayout.LayoutParams(-1, -2));
@@ -289,11 +285,11 @@ public final class TranslatorFragment extends CustomScreenFragment {
 
     /** Body of the add/edit tray: the type selector plus the fields the selected type uses. */
     private static final class ProviderForm {
-        private static final String OPENAI_URL = "https://api.openai.com/v1";
-        private static final String LIBRETRANSLATE_URL = "https://libretranslate.com";
+        private static final String OPENAI_URL = "";
+        private static final String LIBRETRANSLATE_URL = "";
         private static final String OPENAI_HINT =
-                "Any OpenAI-compatible API, e.g. https://api.deepseek.com, "
-                        + "https://openrouter.ai/api/v1, http://localhost:11434/v1";
+                "Any OpenAI-compatible API, e.g. "
+                        + "";
         private static final String DEEPL_HINT =
                 "Free keys end in :fx and use the free endpoint automatically.";
 

@@ -105,3 +105,38 @@ tasks {
         dependsOn("generatePatchesList")
     }
 }
+
+// LOCKED ON by owner requirement (2026-12-25): the glass navigation bar must not be
+// turned off in future versions. This task fails the build if the patch default is
+// flipped, on/off toggles return, or the extension stops forcing the bar on.
+val verifyGlassNavigationBarLockedOn by tasks.registering {
+    val patchFile = rootProject.file("patches/src/main/kotlin/app/crimera/patches/newx/misc/featureflags/GlassNavigationBarPatch.kt")
+    val extensionFile = rootProject.file("extensions/newx/src/main/java/app/morphe/extension/newx/misc/GlassNavigationBar.java")
+    inputs.files(patchFile, extensionFile)
+    doLast {
+        val patch = patchFile.readText()
+        val extension = extensionFile.readText()
+        check("LOCKED ON by owner requirement" in patch && "LOCKED ON by owner requirement" in extension) {
+            "Glass navigation bar locked-on guard comment was removed"
+        }
+        val patchBody = patch.substringAfter("val newXGlassNavigationBarPatch")
+        check("default = true" in patchBody) {
+            "Glass navigation bar patch default must stay true (locked on by owner requirement)"
+        }
+        check(patchBody.lines().none { it.trim().startsWith("default = false") || it.trim().startsWith("defaultValue = false") }) {
+            "Glass navigation bar patch must not contain a false default (locked on by owner requirement)"
+        }
+        check("newx.navigation.glass_navigation_bar" !in patch) {
+            "Glass navigation bar on/off toggles must not return (locked on by owner requirement)"
+        }
+        check("boolean isEnabled(boolean stockEnabled) {\n        return true;" in extension) {
+            "GlassNavigationBar.isEnabled must stay forced true (locked on by owner requirement)"
+        }
+        check("boolean isExpanded(boolean stockExpanded) {\n        return true;" in extension) {
+            "GlassNavigationBar.isExpanded must stay forced true (locked on by owner requirement)"
+        }
+    }
+}
+tasks.matching { it.name in setOf("generatePatchesList", "buildAndroid", "jar") }.configureEach {
+    dependsOn(verifyGlassNavigationBarLockedOn)
+}

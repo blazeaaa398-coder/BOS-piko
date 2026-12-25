@@ -1,6 +1,6 @@
 {
-  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.13.0",
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "3.13.2",
   "patches": [
     {
       "name": "Add ability to copy media link",
@@ -172,7 +172,7 @@
           "title": "App icon",
           "description": "The icon shown on the APK, in Android settings, and initially on your home screen.\nAutomatic uses your custom image if provided, or the original Instagram icon.\nOnly the home screen icon can be changed later in Piko settings",
           "required": false,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": "automatic",
           "values": {
             "Automatic": "automatic",
@@ -198,7 +198,7 @@
           "title": "Custom icon",
           "description": "Select a PNG, JPEG, or WebP image to add to the icon choices in Piko settings",
           "required": false,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": null,
           "values": null
         }
@@ -320,7 +320,7 @@
           "title": "Package name",
           "description": "A new package name for the patched app.",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": "com.instagram.android.piko",
           "values": null
         },
@@ -329,7 +329,7 @@
           "title": "App name",
           "description": "A new app name (label). Entering \"Instagram\" will skip changing the app name.",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": "Piko Instagram",
           "values": null
         }
@@ -394,7 +394,7 @@
     {
       "name": "Copy media comment",
       "description": "Adds a button to copy images and GIFs from comments on posts and reels.",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -1826,7 +1826,7 @@
     {
       "name": "Enable debug menu for posts",
       "description": null,
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -1879,7 +1879,7 @@
     },
     {
       "name": "Export all activities",
-      "description": "Makes all app activities exportable.",
+      "description": "Makes all app activities exportable. BOS security: never enable.",
       "default": false,
       "category": "Old patches",
       "compatiblePackages": [
@@ -1907,7 +1907,7 @@
     {
       "name": "External downloader",
       "description": "Adds support to share post links directly to external downloader",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -2021,7 +2021,7 @@
     {
       "name": "Force enable translate",
       "description": "Get translate option for all posts",
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -2105,7 +2105,7 @@
           "title": "Custom sharing domains",
           "description": "The custom sharing domains to register to be opened in Twitter",
           "required": true,
-          "type": "java.util.List<java.lang.String> (Kotlin reflection is not available)",
+          "type": "kotlin.collections.List<kotlin.String>",
           "default": [
             "vxtwitter.com",
             "fixvx.com",
@@ -2121,7 +2121,7 @@
           "title": "Include unofficial vxtwitter/fxtwitter instance links",
           "description": "Links might look unhinged/NSFW",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         }
@@ -2965,8 +2965,8 @@
     },
     {
       "name": "Import/Export login token",
-      "description": "Adds an feature to export and import the token of accounts. This is useful when logging in on your second device or when re-installing piko.",
-      "default": true,
+      "description": "BOS security: import only, token export is disabled. Off by default; enable only if you need to import a token.",
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -3105,9 +3105,75 @@
       "options": []
     },
     {
+      "name": "Liquid Glass navigation bar",
+      "description": "Turns the bottom tab bar into a floating iOS 26 style Liquid Glass pill with live background blur and edge refraction (southstar21 port). Refraction needs Android 13+, blur needs Android 12+, older versions get a tinted pill. Tune it in Instagram under the southstar21 patches menu.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.instagram.android",
+          "name": "Instagram",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FC483C",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "458.0.0.58.163",
+              "versionCodes": {
+                "ARM64_V8A": 386421780
+              },
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "blurRadius",
+          "title": "Blur radius",
+          "description": "Blur applied to content behind the bar, in dp.",
+          "required": true,
+          "type": "kotlin.Int",
+          "default": 4,
+          "values": {
+            "Clear": 2,
+            "Default": 4,
+            "Frosted": 12
+          }
+        },
+        {
+          "key": "refractionStrength",
+          "title": "Refraction strength",
+          "description": "How strongly the glass edge bends the content behind it, from 0 to 100.",
+          "required": true,
+          "type": "kotlin.Int",
+          "default": 60,
+          "values": {
+            "Off": 0,
+            "Subtle": 30,
+            "Default": 60,
+            "Strong": 100
+          }
+        },
+        {
+          "key": "extendContentBehindBar",
+          "title": "Extend content behind bar",
+          "description": "Lets feeds scroll underneath the bar so there is something to see through the glass. Turn off if the last item of a list ends up hidden.",
+          "required": true,
+          "type": "kotlin.Boolean",
+          "default": true,
+          "values": null
+        }
+      ]
+    },
+    {
       "name": "Log server response",
       "description": "Log json responses received from server",
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -3360,7 +3426,7 @@
     {
       "name": "Native translator",
       "description": "Requires X 11.0.0-release.0 or higher.",
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -3532,7 +3598,7 @@
           "title": "Package name",
           "description": "A new package name for the patched app.",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": "com.twitter.android.piko",
           "values": null
         },
@@ -3541,7 +3607,7 @@
           "title": "App name",
           "description": "A new app name (label). Entering \"X\" will skip changing the app name.",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": "X Piko",
           "values": null
         }
@@ -3550,7 +3616,7 @@
     {
       "name": "NewX: Crash logs",
       "description": "Saves crash logs and shows a notification with share and copy actions.",
-      "default": true,
+      "default": false,
       "category": "NewX patches",
       "compatiblePackages": [
         {
@@ -4124,6 +4190,54 @@
       "options": []
     },
     {
+      "name": "NewX: Disable trackers",
+      "description": "Disables known third-party trackers: removes the advertising ID permission, turns off Firebase Analytics/Crashlytics/Performance and Google Ads measurement in the manifest, disables their components and neutralises their logging entry points. Push notifications (FCM) keep working. X's own servers still see the account, IP and requests.",
+      "default": true,
+      "category": "NewX patches",
+      "compatiblePackages": [
+        {
+          "packageName": "com.twitter.android",
+          "name": "NewX",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.48.1-prod.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "12.49.0-prod.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "12.50.0-prod.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "12.53.0-prod.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "NewX: Disable video player scrolling",
       "description": "Disables vertical swipes in the NewX video player while keeping playback controls and other gestures available.",
       "default": true,
@@ -4366,6 +4480,54 @@
     {
       "name": "NewX: Gallery profile Photos tab",
       "description": "Replaces the profile Photos timeline with a three-column media gallery.",
+      "default": true,
+      "category": "NewX patches",
+      "compatiblePackages": [
+        {
+          "packageName": "com.twitter.android",
+          "name": "NewX",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#000000",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "12.48.1-prod.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "12.49.0-prod.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "12.50.0-prod.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "12.53.0-prod.01",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "NewX: Glass navigation bar",
+      "description": "Enables the translucent, blurred glass bottom navigation bar (locked on by owner requirement).",
       "default": true,
       "category": "NewX patches",
       "compatiblePackages": [
@@ -5901,7 +6063,7 @@
     },
     {
       "name": "NewX: Translator",
-      "description": "Adds a Translate post-menu option and optional inline translation with free or custom translators (Google, FxTwitter, OpenAI-compatible, DeepL, LibreTranslate).",
+      "description": "Adds a Translate post-menu option and inline translation with Google Translate only.",
       "default": true,
       "category": "NewX patches",
       "compatiblePackages": [
@@ -6187,7 +6349,7 @@
     {
       "name": "Recommended flags",
       "description": "Developer flags suggested by the community",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
@@ -6634,8 +6796,8 @@
     },
     {
       "name": "Show changelogs",
-      "description": "Shows changelogs when new a patch is installed.",
-      "default": true,
+      "description": "Shows changelogs when new a patch is installed. BOS security: off by default (fetches raw.githubusercontent.com).",
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -6771,7 +6933,7 @@
           "title": "Reported version name",
           "description": "Version name XChat sees instead of the app's own.",
           "required": true,
-          "type": "java.lang.String (Kotlin reflection is not available)",
+          "type": "kotlin.String",
           "default": "12.44.0-prod.01",
           "values": null
         },
@@ -6780,7 +6942,7 @@
           "title": "Reported version code",
           "description": "Version code XChat sees. It must belong to the reported version name.",
           "required": true,
-          "type": "int (Kotlin reflection is not available)",
+          "type": "kotlin.Int",
           "default": 312440001,
           "values": null
         }
@@ -6789,7 +6951,7 @@
     {
       "name": "Support external downloader",
       "description": null,
-      "default": true,
+      "default": false,
       "category": "Old patches",
       "compatiblePackages": [
         {
@@ -6846,7 +7008,7 @@
           "title": "AMOLED (Android 9–11)",
           "description": "Use a pure black background instead of the fixed Material You theme",
           "required": false,
-          "type": "boolean (Kotlin reflection is not available)",
+          "type": "kotlin.Boolean",
           "default": false,
           "values": null
         }
@@ -6855,7 +7017,7 @@
     {
       "name": "Unlock developer options",
       "description": "Unlocks developer option by long pressing home icon",
-      "default": true,
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {

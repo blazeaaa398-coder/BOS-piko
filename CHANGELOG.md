@@ -1,3 +1,14 @@
+## [3.13.2](https://github.com/blazeaaa398-coder/BOS-piko/compare/v3.13.1...v3.13.2) (2026-12-25)
+
+### 🐛 Bug Fixes
+
+* **Twitter:** Glass navigation bar no longer fails with `Glass bottom bar height was not found` on X 12.53 variants: wider height search (literals, `<clinit>`-initialised fields, holder-class fields, 62/56 + int lerp) and every sub-step is fail-soft with a warning instead of aborting the patch
+
+### ✨ New Features
+
+* **Twitter:** Add NewX Disable trackers patch (on by default): removes advertising-ID/install-referrer permissions, turns Firebase Analytics/Crashlytics/Performance and Google ad-storage collection off via manifest meta-data, disables known tracker SDK components and entry points, all fail-soft; push (FCM) is kept working
+* **Twitter:** NewX translator is now Google-only: FxTwitter, DeepL, LibreTranslate and OpenAI-compatible providers removed, post text can only go to translate.googleapis.com when the user invokes translation
+
 ## [3.13.0](https://github.com/crimera/piko/compare/v3.12.0...v3.13.0) (2026-12-24)
 
 ### 🐛 Bug Fixes

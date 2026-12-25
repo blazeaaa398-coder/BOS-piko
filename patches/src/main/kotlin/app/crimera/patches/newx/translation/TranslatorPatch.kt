@@ -235,11 +235,9 @@ private data class ResolvedTranslationPath(
 val newXTranslatorPatch =
     patch(
         name = "NewX: Translator",
-        description = "Adds a Translate post-menu option and optional inline translation with free or custom " +
-            "translators (Google, FxTwitter, OpenAI-compatible, DeepL, LibreTranslate).",
-        default = false, // BOS privacy: opt-in only
+        description = "Adds a Translate post-menu option and inline translation with Google Translate only.",
     ) {
-        unsupportedOnMount(default = false)
+        unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)
         category("NewX patches")
         dependsOn(newXExtensionPatch, newXTimelineModelResolutionPatch, newXPostModelResolutionPatch)
@@ -251,7 +249,7 @@ val newXTranslatorPatch =
                         id = "newx.translation.menu_option",
                         strings = settingStrings("piko_newx_translation_menu_option_title", summary = "piko_newx_translation_menu_option_summary"),
                         order = 100,
-                        defaultValue = false,
+                        defaultValue = true,
                     )
                     toggle(
                         id = "newx.translation.force_button",
@@ -263,7 +261,7 @@ val newXTranslatorPatch =
                         id = "newx.translation.inline",
                         strings = settingStrings("piko_newx_translation_inline_title", summary = "piko_newx_translation_inline_summary"),
                         order = 300,
-                        defaultValue = false,
+                        defaultValue = true,
                     )
                     customScreen(
                         id = "newx.translation.translator",

@@ -107,3 +107,41 @@ before installing.
   NewX Remove ads and Remove share tracking parameters are on by
   default, first-party X/Instagram collection remains.
 - Not device tested.
+
+## BOS 3.13.2: X glass fix, Disable trackers, Google-only translator
+
+- Glass navigation bar: height search widened for X 12.53 variants
+  (float/int literals, static fields with encoded initial value or
+  stored in `<clinit>` from float/int/double/long constants, fields in
+  holder classes outside the glass package that glass code reads, and
+  the 62/56dp pair with int lerp in the tab-indicator lambda as a
+  standalone sign). Every sub-step (feature switch, quality switches,
+  height, bottom padding, Keep expanded, tint) is fail-soft: on
+  failure it logs a warning and is skipped instead of failing the
+  whole patch. Worst case the bar keeps its stock height.
+- New patch `NewX: Disable trackers` (default ON, fail-soft):
+  removes AD_ID / AdServices / install-referrer permissions, sets
+  manifest meta-data turning Firebase Analytics/Crashlytics/
+  Performance collection and Google ad/analytics storage off,
+  removes ad-network app-id meta-data, disables known tracker SDK
+  components (analytics/ads/measurement) and neutralises known SDK
+  entry points by class name when present. FCM push,
+  FirebaseInitProvider and Firebase Installations are deliberately
+  kept so notifications keep working. This does not stop X's own
+  servers from seeing the account, IP address and requests, and X's
+  own first-party telemetry (scribe) is not removed.
+- NewX translator is Google-only: FxTwitter, DeepL, LibreTranslate
+  and OpenAI-compatible provider implementations are deleted, the
+  config can only select Google, and the custom-provider UI entry is
+  gone. When the user invokes translation, post text + target
+  language + IP go to translate.googleapis.com; no account or device
+  ID is added. Patch, menu and inline toggles default ON with Google only, as in x-piko-clean; translation still only runs when the user invokes it.
+- Tracker audit of this change: no analytics/tracker SDK added, no
+  ANDROID_ID/IMEI/advertising-ID/location/contacts access in patch or
+  extension code. Remaining third-party hosts in the bundle are the
+  pre-existing opt-in ones, all default-off: api.fxtwitter.com
+  (legacy TweetInfoAPI source label), twitter-thread.com (legacy
+  reader mode), raw.githubusercontent.com (legacy changelogs).
+  Instagram code and defaults unchanged.
+- Not device tested yet: test patching X 12.53.0-prod.01 before
+  installing.
