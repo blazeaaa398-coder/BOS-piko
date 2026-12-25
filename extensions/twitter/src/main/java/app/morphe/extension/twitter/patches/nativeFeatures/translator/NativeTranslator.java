@@ -13,7 +13,6 @@ import android.content.Context;
 import app.morphe.extension.crimera.PikoUtils;
 import app.morphe.extension.twitter.patches.nativeFeatures.translator.providers.Translate;
 import app.morphe.extension.twitter.patches.nativeFeatures.translator.providers.GTranslate;
-import app.morphe.extension.twitter.patches.nativeFeatures.translator.providers.FxTwitterTranslate;
 import app.morphe.extension.twitter.Pref;
 
 import app.morphe.extension.twitter.entity.Tweet;
@@ -39,28 +38,12 @@ public class NativeTranslator {
                 PikoUtils.logger(str("translate_tweet_same_language",toLang));
                 return;
             }
-            int providerCode = Pref.natveTranslatorProvider();
-
-            Translate translator;
-            switch (providerCode){
-                case 1: {
-                    // BOS security: GTranslateV2 (ftapi.pythonanywhere.com) removed;
-                    // legacy selection falls back to direct Google.
-                    translator = new GTranslate();
-                    break;
-                }
-                case 2: {
-                    translator = new FxTwitterTranslate();
-                    break;
-                }
-                default: {
-                    translator = new GTranslate();
-                }
-            }
+            // BOS: Google only, no third-party translation services.
+            // Any legacy provider selection is ignored.
+            Translate translator = new GTranslate();
             translator.translate(tweetId, text, toLang, new Translate.TranslationCallback() {
                 @Override
                 public void onTranslationComplete(String translatedText) {
-                    // FxTwitter has multiple sources, so provider name is set after API call.
                     String providerName = translator.getProviderName();
                     String header = str("translate_tweet_link_label",tweetLang,providerName);
 

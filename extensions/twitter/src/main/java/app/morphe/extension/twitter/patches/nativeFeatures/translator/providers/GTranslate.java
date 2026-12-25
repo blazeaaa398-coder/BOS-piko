@@ -19,10 +19,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class GTranslate implements Translate {
+    // BOS: Google only. Unofficial endpoint; text is sent to Google
+    // only when the user taps Translate. No account, cookies or IDs.
     private static final String BASE_URL = "https://translate.googleapis.com/translate_a/single";
-    private static final String HOST = "translate.google.com";
-    private static final String USER_AGENT = "Mozilla/5.0 (X11; Ubuntu; Linux i686; rv:56.0) Gecko/20100101 Firefox/56.0";
-    private static final String ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8";
 
     @Override
     public String getProviderName(){
@@ -47,8 +46,8 @@ public class GTranslate implements Translate {
                     String encodedQuery = URLEncoder.encode(query, StandardCharsets.UTF_8.toString());
 
                     // Construct the full URL
-                    String fullUrl = String.format("%s?client=gtx&sl=auto&tl=%s&dj=1&dt=t&dt=bd&source=popup5&q=%s",
-                            BASE_URL, toLang, encodedQuery);
+                    String fullUrl = String.format("%s?client=gtx&sl=auto&tl=%s&dt=t&q=%s",
+                            BASE_URL, URLEncoder.encode(toLang, StandardCharsets.UTF_8.toString()), encodedQuery);
 
                     // Create connection
                     URL url = new URL(fullUrl);
@@ -56,9 +55,15 @@ public class GTranslate implements Translate {
 
                     // Set request headers
                     connection.setRequestMethod("GET");
-                    connection.setRequestProperty("Host", HOST);
-                    connection.setRequestProperty("User-Agent", USER_AGENT);
-                    connection.setRequestProperty("Accept", ACCEPT);
+                    connection.setConnectTimeout(10000);
+                    connection.setReadTimeout(10000);
+                    connection.setRequestProperty("Accept", "application/json");
+                    int status = connection.getResponseCode();
+                    if (status != 200) {
+                        throw new java.io.IOException(
+                                "Google Translate unavailable (HTTP " + status + ")"
+                                        + (status == 429 ? ": rate limited, try again later" : ""));
+                    }
 
                     // Read the response
                     BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));

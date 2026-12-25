@@ -5,7 +5,7 @@ Applied from the Piko audit in the BOS fork. Host apps X/Instagram still track o
 - Import/Export login token: patch off by default, token export removed
   (no clipboard/plaintext-file export), export screen behind FLAG_SECURE.
   Import remains.
-- GTranslateV2 (ftapi.pythonanywhere.com) deleted; legacy selection falls
+- GTranslateV2 (third-party proxy) deleted; legacy selection falls
   back to direct Google. FxTwitter remains explicit opt-in only.
 - Native reader mode off by default (sends tweet ID to twitter-thread.com).
   WebView: no JS-to-Java bridge, file/content access off, navigation
@@ -76,3 +76,34 @@ before installing.
   newx.navigation.glass_navigation_bar_v2 so a stored false from earlier
   builds cannot keep the bar flat after re-patching. Local UI only, no
   network/trackers/data collection added.
+
+## BOS 3.13.1: upstream crimera/piko v3.13.0
+
+- Merged upstream v3.13.0 (Instagram 458.0.0.58.163, NewX
+  12.48.1/12.49.0/12.50.0/12.53.0-prod.01, legacy Twitter 12.19.1)
+  with all new patches included: Copy media comment, Disable feed
+  auto-refresh, Hide follow button, More options, Open Reels on
+  Following, NewX Hide profile Grok button, NewX Native text
+  selection menu.
+- Tracker audit of upstream diff: new hosts only first-party Meta
+  (cdninstagram.com, fbcdn.net, instagram.com, i.instagram.com),
+  docs and test example.invalid; no tracker/ads/unknown runtime
+  host, no new permissions, no new native libraries.
+- Copy media comment is default OFF (only new network code:
+  user-invoked fetch of comment media URL without host allowlist).
+  Recommended flags stays default OFF in its new upstream location.
+  All previous BOS privacy defaults preserved (External downloader,
+  Unlock developer options, translator/crash-logs/debug/external
+  downloader/token/log patches off; Liquid Glass IG off, NewX glass
+  on; GTranslateV2 third-party proxy stays deleted).
+- Legacy Native translator (patch default OFF, in-app toggle off):
+  Google only via https://translate.googleapis.com/translate_a/single
+  (client=gtx, sl=auto, tl=<target>, dt=t, q=<text>), request only
+  on user tap, no account/cookies/ad IDs, no fallback to third
+  parties; FxTwitter provider removed from this translator. NewX
+  Translator patch also default OFF with Google as default provider;
+  other providers only if user explicitly selects/adds them.
+- Honest limit: piko has no X tracker/analytics-removal patch;
+  NewX Remove ads and Remove share tracking parameters are on by
+  default, first-party X/Instagram collection remains.
+- Not device tested.

@@ -456,13 +456,6 @@ public class ScreenBuilder {
             );
             addPreference(category,
                     helper.listPreference(
-                            str("piko_native_translator_provider"),
-                            "",
-                            Settings.NATIVE_TRANSLATOR_PROVIDERS
-                    )
-            );
-            addPreference(category,
-                    helper.listPreference(
                             str("piko_native_translator_to_lang"),
                             Pref.translatorLanguage(),
                             Settings.NATIVE_TRANSLATOR_LANG
