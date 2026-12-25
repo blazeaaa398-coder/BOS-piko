@@ -82,8 +82,9 @@ public final class TranslatorConfig {
     private final StringSetting targetLanguage = new StringSetting(TARGET_LANGUAGE_KEY, "");
     private final StringSetting customProvidersSetting = new StringSetting(CUSTOM_PROVIDERS_KEY, "");
     private final StringSetting customProviderKeysSetting =
-            new StringSetting(CUSTOM_PROVIDER_KEYS_KEY, "");
+            new StringSetting(CUSTOM_PROVIDER_KEYS_KEY, "", false, false);
     private final TranslationProvider google = new GoogleProvider();
+    private final TranslationProvider fxTwitter = new FxTwitterProvider();
 
     private TranslatorConfig() {
     }
@@ -93,18 +94,24 @@ public final class TranslatorConfig {
     }
 
     public List<TranslationProvider> providers() {
-        // X Piko Clean: Google is the only translator, so post text can only go to Google.
         List<TranslationProvider> providers = new ArrayList<>();
         providers.add(google);
+        providers.add(fxTwitter);
+        for (CustomProvider custom : customProviders()) {
+            providers.add(providerFor(custom));
+        }
         return providers;
     }
 
     public TranslationProvider selected() {
-        return google;
+        String id = selectedId();
+        if (FXTWITTER_ID.equals(id)) return fxTwitter;
+        CustomProvider custom = customProvider(id);
+        return custom == null ? google : providerFor(custom);
     }
 
     public String selectedId() {
-        return GOOGLE_ID;
+        return providerSetting.get();
     }
 
     public void select(String providerId) {
@@ -158,8 +165,9 @@ public final class TranslatorConfig {
         String cleanModel = clean(model);
         String cleanKey = clean(apiKey);
         if (cleanName.isEmpty()) throw new IllegalArgumentException("Enter a name");
-        if (type != CustomType.DEEPL && !cleanUrl.startsWith("http://") && !cleanUrl.startsWith("https://")) {
-            throw new IllegalArgumentException("Enter a valid URL");
+        if (type != CustomType.DEEPL && !isAllowedProviderUrl(cleanUrl)) {
+            // BOS security: https only, except loopback (localhost/127.0.0.1).
+            throw new IllegalArgumentException("Enter an https URL (http allowed only for localhost)");
         }
         if (type == CustomType.OPENAI && cleanModel.isEmpty()) throw new IllegalArgumentException("Enter a model");
         if ((type == CustomType.OPENAI || type == CustomType.DEEPL) && cleanKey.isEmpty()) {
@@ -224,8 +232,16 @@ public final class TranslatorConfig {
     }
 
     public static TranslationProvider providerFor(CustomProvider provider) {
-        // Custom providers are removed in X Piko Clean; never send text anywhere but Google.
-        return new GoogleProvider();
+        switch (provider.type) {
+            case OPENAI:
+                return new OpenAiCompatibleProvider(provider);
+            case DEEPL:
+                return new DeepLProvider(provider);
+            case LIBRETRANSLATE:
+                return new LibreTranslateProvider(provider);
+            default:
+                throw new IllegalArgumentException("Unknown translation provider type");
+        }
     }
 
     /** Lowercase primary language subtag, such as "pt" for "pt-BR". */
@@ -242,6 +258,12 @@ public final class TranslatorConfig {
         if (languageCode.isEmpty() || "und".equals(languageCode)) return null;
         String languageTag = locale.toLanguageTag();
         return "und".equals(languageTag) ? null : languageTag;
+    }
+
+    static boolean isAllowedProviderUrl(String url) {
+        if (url.startsWith("https://")) return true;
+        return url.startsWith("http://localhost") || url.startsWith("http://127.0.0.1")
+                || url.startsWith("http://[::1]");
     }
 
     private Map<String, String> readKeys() {

@@ -7,7 +7,8 @@
 ### ✨ New Features
 
 * **Twitter:** Add NewX Disable trackers patch (on by default): removes advertising-ID/install-referrer permissions, turns Firebase Analytics/Crashlytics/Performance and Google ad-storage collection off via manifest meta-data, disables known tracker SDK components and entry points, all fail-soft; push (FCM) is kept working
-* **Twitter:** NewX translator is now Google-only: FxTwitter, DeepL, LibreTranslate and OpenAI-compatible providers removed, post text can only go to translate.googleapis.com when the user invokes translation
+* **Twitter:** NewX translator defaults to Google (translate.googleapis.com, only when the user invokes translation); FxTwitter, DeepL, LibreTranslate and OpenAI-compatible providers are kept unchanged by owner instruction, nothing was removed
+* **Twitter:** Glass navigation bar is locked on in code by owner instruction (toggles removed, always enabled, build-time guard), so future versions and merge bots cannot turn it off or drop it from the bundle
 
 ## [3.13.0](https://github.com/crimera/piko/compare/v3.12.0...v3.13.0) (2026-12-24)
 

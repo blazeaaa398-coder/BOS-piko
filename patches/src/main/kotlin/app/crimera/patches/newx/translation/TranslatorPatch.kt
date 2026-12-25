@@ -235,7 +235,8 @@ private data class ResolvedTranslationPath(
 val newXTranslatorPatch =
     patch(
         name = "NewX: Translator",
-        description = "Adds a Translate post-menu option and inline translation with Google Translate only.",
+        description = "Adds a Translate post-menu option and optional inline translation with free or custom " +
+            "translators (Google by default, FxTwitter, OpenAI-compatible, DeepL, LibreTranslate).",
     ) {
         unsupportedOnMount()
         compatibleWith(COMPATIBILITY_NEW_X)

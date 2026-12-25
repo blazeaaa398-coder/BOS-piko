@@ -1,6 +1,6 @@
 {
   "created_at": "2026-12-25T18:53:50",
-  "description": "BOS fork v3.13.2: X glass navigation bar fixed for 12.53 (fail-soft height search, no more 'Glass bottom bar height was not found'), new NewX Disable trackers patch (ad ID / analytics / crash collection off, fail-soft), NewX translator Google-only (FxTwitter/DeepL/LibreTranslate/OpenAI-compatible providers removed). Instagram unchanged. See BOS-SECURITY.md.",
+  "description": "BOS fork v3.13.2: X glass navigation bar fixed for 12.53 (fail-soft height search, no more 'Glass bottom bar height was not found') and locked on in code by owner instruction, new NewX Disable trackers patch (ad ID / analytics / crash collection off, fail-soft), NewX translator defaults to Google with FxTwitter/DeepL/LibreTranslate/OpenAI-compatible providers kept unchanged (nothing removed). X-part tracker audit: no added trackers found. Instagram unchanged. See BOS-SECURITY.md.",
   "download_url": "https://github.com/blazeaaa398-coder/BOS-piko/releases/download/v3.13.2/patches-3.13.2.mpp",
   "signature_download_url": "",
   "version": "3.13.2"
